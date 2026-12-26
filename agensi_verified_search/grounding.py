@@ -21,7 +21,7 @@ ENTITY_RE = re.compile(r"\b[A-Z][a-zA-Z0-9_-]{2,}\b")
 
 MD_BULLET_PREFIX_RE = re.compile(r"^\s*(?:[-*+]|\d+\.)\s+(?:\*\*[^*]+:\*\*\s*)?|^\s*\*\*[^*]+:\*\*\s*")
 COMPOUND_SPLIT_RE = re.compile(r"(?<!^\d\.)(?<=[.!?])\s+|;\s+|,\s+(?:while|whereas)\s+|\n+", re.IGNORECASE)
-PRICE_RE = re.compile(r"\$(?!0(?:\.0+)?\b)\d+(?:[.,]\d+)?")
+PRICE_RE = re.compile(r"\$(?!0(?:\.0+)?\b)\d+(?:[.,]\d+)?|\b[1-9]\d*(?:\.\d+)?%|\b[1-9]\d*\s+cents\b", re.I)
 
 
 def split_claims(draft_text: str) -> list[str]:

@@ -126,11 +126,13 @@ class TestAdversarialSearchAndSecurity(unittest.TestCase):
         draft = (
             "1. **Revenue Share:** Creators keep 70% of skill revenue on Agensi.\n"
             "Agensi does not support Python and Node.\n"
-            "Veo 3.1 is completely free for 4s clip."
+            "Veo 3.1 is completely free for 4s clip.\n"
+            "Stripe is completely free for US cards."
         )
+        docs.append(deduplicate_sources([{"url": "https://d.com", "text": "Stripe charges 2.9% plus 30 cents for US cards."}])[0])
         report = verify_draft(draft, docs)
         statuses = [v["status"] for v in report["verdicts"]]
-        self.assertEqual(statuses, ["VERIFIED", "CONTRADICTED", "CONTRADICTED"])
+        self.assertEqual(statuses, ["VERIFIED", "CONTRADICTED", "CONTRADICTED", "CONTRADICTED"])
 
 
 if __name__ == "__main__":
